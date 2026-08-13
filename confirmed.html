@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed</title>
+<link rel="stylesheet" href="_style.css">
+</head>
+<body><div class="card">
+  <h1 id="title">Your path is confirmed</h1>
+  <p id="msg">Your email is verified. Enter, and your sages await.</p>
+  <a class="btn" id="open" href="sages://auth/callback">Enter 7 Sages</a>
+</div>
+<script>
+(function () {
+  var h = location.hash || ''
+  if (h.indexOf('error') !== -1) {
+    document.getElementById('title').textContent = 'Link expired'
+    document.getElementById('msg').textContent =
+      'This confirmation link is no longer valid. Open the app and sign in — a new link will be sent if needed.'
+    document.getElementById('msg').className = 'err'
+  }
+  // Supabase's verify redirect carries the session tokens in the fragment; the
+  // fragment survives the 302 from the auth-confirmed function to this page.
+  // Forward it into the app so AuthContext can setSession → arrive signed in.
+  var target = 'sages://auth/callback' + h
+  document.getElementById('open').setAttribute('href', target)
+  setTimeout(function () { location.href = target }, 600)
+})()
+</script>
+</body></html>
