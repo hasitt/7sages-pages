@@ -13,10 +13,17 @@
 <script>
 (function () {
   var h = location.hash || ''
+  if (h.indexOf('type=recovery') !== -1) {
+    document.title = 'Reset your password'
+    document.getElementById('title').textContent = 'Set a new password'
+    document.getElementById('msg').textContent =
+      'Opening 7 Sages so you can choose a new password.'
+    document.getElementById('open').textContent = 'Open 7 Sages'
+  }
   if (h.indexOf('error') !== -1) {
     document.getElementById('title').textContent = 'Link expired'
     document.getElementById('msg').textContent =
-      'This confirmation link is no longer valid. Open the app and sign in — a new link will be sent if needed.'
+      'This link is no longer valid. Open the app and sign in, or request a new password-reset link.'
     document.getElementById('msg').className = 'err'
   }
   // Supabase's verify redirect carries the session tokens in the fragment; the
