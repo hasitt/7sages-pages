@@ -17,9 +17,10 @@
 | Voice | A recording of your voice, only when you speak to a sage | Turned into text, then deleted. We do not keep recordings |
 | Subscription | Your plan, whether you bought it through Apple, Google or our website, and its status | To give you the features you paid for |
 | Usage counts | How many messages and how much voice you used | To apply plan limits |
+| App activity | Simple actions with a date and time, such as opening the app, sending a message, starting a voice chat or opening the Map. Never what you say | To see how many people come back and which parts of the app they use |
 | Reports | A reply you report, with your reason | To review and improve the sages' replies |
 
-We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app. We do not sell your data or use it for ads.
+We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app: app activity stays in our own database and is not sent to any analytics or advertising company. We do not sell your data or use it for ads.
 
 ## Sensitive information
 
@@ -62,7 +63,7 @@ We may also share data if the law requires it, or as part of a sale or merger of
 - Voice recordings: not kept. They are deleted once turned into text.
 - Purchase records: Apple, Google, RevenueCat and Stripe keep their own records as the law requires.
 
-When you delete your account in the app, we delete your profile, chats, personal map, usage counts and reports straight away. Copies in our backups disappear when those backups expire.
+When you delete your account in the app, we delete your profile, chats, personal map, usage counts, app activity and reports straight away. Copies in our backups disappear when those backups expire.
 
 ## Where your data is stored
 
