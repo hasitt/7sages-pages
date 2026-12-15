@@ -8,3 +8,7 @@ storage both force `text/plain` + a sandbox CSP — so the app's edge functions
 - `checkout-success.html` / `checkout-cancel.html` — Stripe Checkout return pages
 - `confirmed.html` — email-confirmation landing; forwards Supabase session tokens
   (URL fragment) into the app via `sages://auth/callback`
+- `privacy.html` / `terms.html` (+ `legal.css`) — privacy policy and terms of use,
+  linked from the app's Settings and the store listings. Edit the Markdown in
+  `legal-src/`, then `python3 legal-src/build.py values.json` from `legal-src/`
+  (needs `pip install markdown`; writes to `legal-src/out/`) and copy the HTML here.
