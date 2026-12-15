@@ -1,4 +1,5 @@
-import sys, json, re, markdown
+import sys, json, re, os, markdown
+os.makedirs("out", exist_ok=True)
 vals = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else {}
 TPL = """<!doctype html>
 <html lang="en"><head>
