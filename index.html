@@ -159,7 +159,8 @@ const picks=(l,one)=>`<div class="picks" data-q="${one?'phone':'topic'}" ${one?'
 for(const j of document.querySelectorAll('.join')){
   const i=j.dataset.id;
   j.innerHTML=`<form novalidate><label for="email-${i}">Your email</label><input id="email-${i}" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err-${i}"><button>Join the waitlist</button><div class="err" id="err-${i}" role="alert"></div></form>
-  <p class="small">We'll email you when it opens on iPhone, in early 2027. You can leave the list any time.</p>`;
+  <p class="small">We'll email you when it opens on iPhone, in early 2027. You can leave the list any time.</p>
+  <p class="small">What you say in the app is never sold or used for ads. You can delete it all at any time.</p>`;
 }
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,m=f.querySelector('input'),r=f.querySelector('.err');
