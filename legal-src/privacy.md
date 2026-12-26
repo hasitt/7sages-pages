@@ -19,6 +19,9 @@
 | Usage counts | How many messages and how much voice you used | To apply plan limits |
 | App activity | Simple actions with a date and time, such as opening the app, sending a message, starting a voice chat or opening the Map. Never what you say | To see how many people come back and which parts of the app they use |
 | Reports | A reply you report, with your reason | To review and improve the sages' replies |
+| Waitlist | Your email address, the date, and the link you came from, only if you join the waitlist on our website | To email you when the app opens |
+
+Our website has no cookies and no tracking. We count how often the sign-up page is opened and which link people came from. If you answer the two optional questions after joining the waitlist, we only add to a total. Your answers are never stored with your email address.
 
 We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app: app activity stays in our own database and is not sent to any analytics or advertising company. We do not sell your data or use it for ads.
 
@@ -42,7 +45,8 @@ We use these service providers to run the app. They may use your data only to pr
 | RevenueCat | Your account ID and your App Store or Google Play purchase records | To check which plan you have |
 | Apple or Google | Your purchase, handled in your Apple or Google account | Subscription payments. We never see your card details |
 | Stripe | Your email, plan and payment details, only if you pay on our website | Web payments. We never see your card details |
-| Resend | Your email address | To send sign-up and password emails |
+| Resend | Your email address | To send sign-up, password and waitlist emails |
+| GitHub | Your IP address and browser type when you open our web pages | Hosts our website |
 
 Some phones can also turn your voice into text on the phone itself. When the app uses that, your voice stays on your device.
 
@@ -54,12 +58,14 @@ We may also share data if the law requires it, or as part of a sale or merger of
 
 - Contract: to provide the app you signed up for.
 - Explicit consent: for sensitive information you share in chats.
+- Consent: to email you if you joined the waitlist. You can take it back at any time.
 - Legitimate interests: to keep the app safe and secure and to fix problems.
 - Legal obligation: to keep payment and tax records.
 
 ## How long we keep it
 
 - Account, chats and personal map: until you delete your account.
+- Waitlist email address: until you leave the list. Every waitlist email has a link to leave, or you can write to us. We then delete your address.
 - Voice recordings: not kept. They are deleted once turned into text.
 - Purchase records: Apple, Google, RevenueCat and Stripe keep their own records as the law requires.
 
