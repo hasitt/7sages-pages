@@ -1,11 +1,210 @@
-<!doctype html>
-<html><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
 <title>7 Sages</title>
-<link rel="stylesheet" href="_style.css">
-</head>
-<body><div class="card">
-  <h1>7 Sages</h1>
-  <p>Ancient voices for the questions that matter.</p>
-</div></body></html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A wise AI mentor who takes no side and helps you see your own thinking clearly. Join the waitlist.">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(site/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(site/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(site/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(site/poppins-latin-500-normal.woff2) format("woff2")}
+/* THE LOOK: change colours, fonts, corners and the hero picture here only. */
+:root{
+  color-scheme:dark;
+  --bg:#0b0807; --raised:#15100c; --line:#3a3023;
+  --ink:#efe7d4; --soft:#cbbfa4;
+  --accent:#c9a55c; --on-accent:#0b0807; --error:#e08a80;
+  --t1:#b0564f; --t2:#6f9a9e; --t3:#bcab8c; --t4:#8f79a8; --t5:#7b9c6a;
+  --head:Poppins,system-ui,sans-serif; --text:Inter,system-ui,sans-serif;
+  --corner:4px; --picture:url(site/smoke.jpg);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--text);overflow-x:clip}
+h1,h2{font-family:var(--head);font-weight:500;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.2vw,56px)}h2{font-size:clamp(28px,3.8vw,42px)}
+p{margin:0;max-width:34em}a{color:inherit;text-underline-offset:3px}
+.in{width:min(1160px,100% - max(40px,8vw));margin-inline:auto}
+.name{font:500 21px var(--head);padding-block:22px}
+
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0 0 -60px;background:var(--picture) 50% 30%/cover;
+  -webkit-mask:linear-gradient(#000 60%,#0000);mask:linear-gradient(#000 60%,#0000)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,var(--bg),transparent 65%);opacity:.75}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,88px);align-items:center}
+.hero .two{padding-block:20px clamp(48px,7vw,88px)}
+.lead{font-size:clamp(18px,1.7vw,20px);margin-top:20px}
+
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;max-width:500px}
+form label{flex:100%;font-weight:500;font-size:16px}
+input{flex:1 1 220px;height:52px;padding:0 16px;font:16px var(--text);color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:var(--corner)}
+input::placeholder{color:var(--soft)}
+button{font:600 16px var(--text);cursor:pointer;border-radius:var(--corner)}
+form button:disabled{opacity:.6;cursor:default}form button{flex:0 1 auto;height:52px;padding:0 24px;border:0;background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.err{flex:100%;color:var(--error);font-size:15px}.err:empty{display:none}
+.small{font-size:15px;color:var(--soft);margin-top:14px}
+.done{margin-top:30px;max-width:520px;background:var(--raised);border:1px solid var(--line);border-radius:var(--corner);padding:22px}
+.done b{font:500 22px var(--head);display:block;margin-bottom:4px}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{padding:0;font-weight:500;margin-bottom:10px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:44px;padding:0 14px;font-weight:500;font-size:15px;background:none;color:var(--ink);border:1px solid var(--soft)}
+.picks [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.phone{width:min(330px,100%);margin-inline:auto;border-radius:46px;padding:10px;background:#2a231b;box-shadow:inset 0 0 0 1px #5b4d3a,0 30px 60px #000a}
+.screen{background:var(--bg);border-radius:37px;padding:14px 18px 20px;display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.45;aspect-ratio:9/18.4}
+.isle{width:86px;height:24px;border-radius:12px;background:#000;margin:0 auto 4px;flex:none}
+.top{font:500 16px var(--head);text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+.me{align-self:flex-end;max-width:84%;background:var(--raised);border:1px solid var(--line);border-radius:var(--corner);padding:9px 12px}
+.sage{max-width:94%}
+.box{margin-top:auto;border:1px solid var(--line);border-radius:var(--corner);padding:11px 12px;color:var(--soft)}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);text-align:center;margin-top:14px}
+
+section{padding-block:clamp(56px,8vw,104px)}
+.map{background:var(--raised);border-block:1px solid var(--line)}
+.map .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+svg{display:block;width:100%;max-width:520px;margin:auto;overflow:visible}
+svg text{fill:var(--ink);font:500 15px var(--text)}
+.arc{cursor:pointer}.arc path{fill:none;stroke-width:22}.arc .hit{stroke:#0000;stroke-width:60}
+svg.on .arc:not(.sel) path{opacity:.5}.arc:focus-visible{outline:none}.arc:focus-visible text{text-decoration:underline}
+.link{fill:none;stroke:var(--soft);stroke-width:2;opacity:.25}.link.sel{opacity:1}
+.ring{fill:none;stroke:var(--line)}
+.card{margin-top:28px;border-top:1px solid var(--line);padding-top:20px;min-height:150px}
+.card h3{font:500 21px var(--head);margin:0 0 6px}
+.card .small{margin-top:8px}
+
+.qa{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,88px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:17px 0;font-weight:500;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:22px;line-height:1.2}details[open] summary::after{content:"\2013"}
+details p{padding-bottom:20px;color:var(--soft)}
+.end .join form{margin-top:0}.end .join .done{margin-top:0}.end{background:var(--raised);border-top:1px solid var(--line)}
+footer{padding-block:28px 40px;font-size:14px;color:var(--soft)}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin-bottom:10px}footer a{padding-block:8px}footer p{max-width:60em}
+@media(max-width:800px){.two,.map .two,.qa{grid-template-columns:minmax(0,1fr)}.hero::after{background:var(--bg);opacity:.45}.name{padding-block:18px}svg text{font-size:21px}.hero .two{padding-top:12px}}
+@media(max-width:480px){form button{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+
+<header class="hero"><div class="in">
+  <div class="name">7 Sages</div>
+  <div class="two">
+    <div>
+      <h1>A wise mentor who takes no side</h1>
+      <p class="lead">7 Sages is an app where you talk things through with an AI mentor. It remembers what you've told it, and helps you see your own thinking clearly.</p>
+      <div class="join" data-id="a"></div>
+    </div>
+    <figure>
+      <div class="phone"><div class="screen">
+        <div class="isle"></div><div class="top">Your sage</div>
+        <div class="me">My sister says I never help with Mum. I do plenty.</div>
+        <div class="sage">What would she count as help? And what would you?</div>
+        <div class="me">I pay for things. She wants me to show up.</div>
+        <div class="sage">Then you could both be right. You're each measuring something different.</div>
+        <div class="me">So who should give way?</div>
+        <div class="sage">I won't choose between you. But last week you said paying feels easier than visiting. What does a visit ask of you that money doesn't?</div>
+        <div class="box">Message</div>
+      </div></div>
+      <figcaption>Sample chat</figcaption>
+    </figure>
+  </div>
+</div></header>
+
+<main>
+<section class="map"><div class="in two">
+  <div>
+    <h2>See what you keep coming back to</h2>
+    <p class="lead">As you talk, the app draws a map of your themes and how they connect. There's nothing to fill in. Tap a theme to see what's behind it.</p>
+    <div class="card" id="card" aria-live="polite"></div>
+  </div>
+  <figure><svg id="map" viewBox="0 0 520 470" role="group" aria-label="Sample map with five themes around the self"></svg><figcaption>Sample map</figcaption></figure>
+</div></section>
+
+<section><div class="in qa">
+  <h2>Before you sign up</h2>
+  <div>
+    <details open><summary>Is this therapy?</summary><p>No. 7 Sages is for self-reflection. It doesn't diagnose or treat anything, and it isn't a crisis service. If you're in danger, call your local emergency number.</p></details>
+    <details><summary>Will it just agree with me?</summary><p>It's made not to. It won't take your side or the other person's. It asks what you may have missed, and if you want advice, it gives you some. What you do with it is up to you.</p></details>
+    <details><summary>Do I have to write every day?</summary><p>No. There are no streaks and no homework. Open it when something's on your mind, and it picks up from what you've told it before.</p></details>
+    <details><summary>What happens to my chats?</summary><p>They're saved to your account so your mentor can remember them. Outside AI providers write the replies, and the app asks you before sending them anything. We don't sell your data or use it for ads. You can delete your account and everything in it from inside the app.</p></details>
+    <details><summary>What will it cost?</summary><p>You can start for free. A subscription gives you more chats each month and lets you talk out loud.</p></details>
+    <details><summary>Which phones will it work on?</summary><p>iPhone first. Android comes later.</p></details>
+    <details><summary>Why "7 Sages"?</summary><p>You start with one sage. More will join, each with its own way of looking at life, and you'll help choose who comes next.</p></details>
+  </div>
+</div></section>
+
+<section class="end"><div class="in two">
+  <h2>Be there when it opens</h2>
+  <div class="join" data-id="b"></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:7sagesapp@gmail.com">7sagesapp@gmail.com</a></nav>
+  <p>7 Sages is for adults (18+). The mentor is an AI character, not a person.</p>
+</div></footer>
+
+<script>
+{
+// Waitlist database (donjuan-backend, migration 20261226020000_waitlist.sql). The key is the
+// public app key: it can only call the waitlist functions, never read the list.
+const API='https://atkbxjmtbhscxzummqmz.supabase.co/rest/v1/rpc/',KEY='sb_publishable_hh4n98xzAD6VPtd8BqjrIQ_F75135ru';
+const from=new URLSearchParams(location.search).get('from');
+const rpc=async(name,args)=>{const x=await fetch(API+name,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  if(!x.ok)throw new Error(name+' '+x.status);return x.status===204?null:x.json()};
+rpc('waitlist_visit',{p_source:from}).catch(()=>{});
+const sent=new Set(),answer=(q,a)=>{const k=q==='phone'?q:q+a;if(!sent.has(k)){sent.add(k);rpc('waitlist_answer',{p_question:q,p_answer:a}).catch(()=>{})}};
+const areas=['Work','Relationships','Mental health','Values and goals','Purpose','Dreams','Not sure'];
+const picks=(l,one)=>`<div class="picks" data-q="${one?'phone':'topic'}" ${one?'data-one':''}>${l.map(x=>`<button type="button" aria-pressed="false">${x}</button>`).join('')}</div>`;
+for(const j of document.querySelectorAll('.join')){
+  const i=j.dataset.id;
+  j.innerHTML=`<form novalidate><label for="email-${i}">Your email</label><input id="email-${i}" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="err-${i}"><button>Join the waitlist</button><div class="err" id="err-${i}" role="alert"></div></form>
+  <p class="small">We'll email you when it opens on iPhone, in early 2027. You can leave the list any time.</p>`;
+}
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,m=f.querySelector('input'),r=f.querySelector('.err');
+  const ok=/^\S+@\S+\.\S+$/.test(m.value.trim());
+  m.setAttribute('aria-invalid',!ok);
+  const bad=t=>{r.textContent=t;m.focus()},no='That email doesn\u2019t look complete. Please check it.';
+  if(!ok)return bad(no);
+  const b=f.querySelector('button');if(b.disabled)return;
+  b.disabled=true;r.textContent='';let res;
+  try{res=await rpc('waitlist_join',{p_email:m.value.trim(),p_source:from})}catch{res='busy'}
+  b.disabled=false;
+  if(res!=='ok')return bad(res==='invalid'?no:'We couldn\u2019t save that just now. Please try again in a minute.');
+  const j=f.parentElement;f.reset();
+  j.innerHTML=`<div class="done" tabindex="-1"><b>You're on the list</b><p>Two quick taps would help us, if you like.</p>
+  <fieldset><legend>What would you talk about first?</legend>${picks(areas)}</fieldset>
+  <fieldset><legend>Which phone do you use?</legend>${picks(['iPhone','Android'],1)}</fieldset></div>`;
+  j.firstChild.focus({preventScroll:true});j.firstChild.style.outline='none';
+});
+document.addEventListener('click',e=>{const b=e.target.closest('.picks button');if(!b)return;
+  const on=b.getAttribute('aria-pressed')!=='true',p=b.parentElement;
+  if('one' in p.dataset)for(const x of p.children)x.setAttribute('aria-pressed',false);
+  b.setAttribute('aria-pressed',on);if(on)answer(p.dataset.q,b.textContent)});
+
+const T=[
+ {n:'Helping',v:14,c:1,p:'You offer money or advice quickly, and your time last.',s:'From chats about your sister and a friend\u2019s move'},
+ {n:'Rest',v:9,c:2,p:'You rest only once everything is done, so it rarely comes.',s:'From chats about sleep and a cancelled weekend'},
+ {n:'Father',v:8,c:3,p:'You still hear his voice when you leave something half finished.',s:'From chats about school, money and a birthday call'},
+ {n:'Praise',v:7,c:4,p:'You want your work noticed, then play it down when it is.',s:'From chats about a presentation and an old friend'},
+ {n:'Home',v:6,c:5,p:'You feel most like yourself where nobody needs anything from you.',s:'From chats about moving and early mornings'}];
+const L=[[0,2],[0,1],[0,3],[1,4],[2,3]];
+const S=document.getElementById('map'),C=document.getElementById('card'),X=260,Y=235,R=158,tot=T.reduce((a,t)=>a+t.v,0);
+const pt=(a,r)=>[X+r*Math.sin(a),Y-r*Math.cos(a)].map(n=>n.toFixed(1));
+let a=0;for(const t of T){const w=t.v/tot*2*Math.PI;t.a=a+.035;t.b=a+w-.035;t.m=a+w/2;a+=w}
+const arc=t=>`M${pt(t.a,R)}A${R} ${R} 0 ${t.b-t.a>Math.PI?1:0} 1 ${pt(t.b,R)}`;
+const sq=o=>`M${[0,1,2,3].map(k=>pt(o+k*Math.PI/2,R+22)).join('L')}Z`;
+S.innerHTML=[R+22,110,70].map(r=>`<circle class="ring" cx="${X}" cy="${Y}" r="${r}"/>`).join('')+`<path class="ring" d="${sq(0)}"/><path class="ring" d="${sq(Math.PI/4)}"/>`
+ +L.map(([i,j])=>`<path class="link" data-l="${i},${j}" d="M${pt(T[i].m,R-16)}Q${X} ${Y} ${pt(T[j].m,R-16)}"/>`).join('')
+ +`<circle cx="${X}" cy="${Y}" r="38" fill="var(--raised)" stroke="var(--accent)" stroke-width="2"/><text x="${X}" y="${Y+5}" text-anchor="middle">Self</text>`
+ +T.map((t,i)=>{const [x,y]=pt(t.m,R+34),s=Math.sin(t.m);return `<g class="arc" data-i="${i}" tabindex="0" role="button" aria-label="${t.n}"><path class="hit" d="${arc(t)}"/><path d="${arc(t)}" stroke="var(--t${t.c})"/><text x="${x}" y="${+y+5}" text-anchor="${s>.25?'start':s<-.25?'end':'middle'}">${t.n}</text></g>`}).join('');
+const pick=i=>{S.classList.add('on');
+  S.querySelectorAll('.arc').forEach(g=>{g.classList.toggle('sel',+g.dataset.i===i);g.setAttribute('aria-pressed',+g.dataset.i===i)});
+  S.querySelectorAll('.link').forEach(l=>l.classList.toggle('sel',l.dataset.l.split(',').includes(String(i))));
+  C.innerHTML=`<h3>${T[i].n}</h3><p>${T[i].p}</p><p class="small">${T[i].s}</p>`};
+S.addEventListener('click',e=>{const g=e.target.closest('.arc');if(g)pick(+g.dataset.i)});
+S.addEventListener('keydown',e=>{const g=e.target.closest('.arc');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+g.dataset.i)}});
+pick(0);
+}
+</script></body></html>

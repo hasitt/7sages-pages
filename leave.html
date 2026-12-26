@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Leave the waitlist · 7 Sages</title>
+<link rel="stylesheet" href="_style.css">
+<style>button{font:600 16px system-ui,sans-serif;min-height:48px;padding:0 24px;border:0;border-radius:4px;background:#c9a55c;color:#0b0807;cursor:pointer}</style>
+</head>
+<body><div class="card">
+  <h1 id="h">Leave the waitlist?</h1>
+  <p id="p" role="status">We'll delete your email address from the list.</p>
+  <button id="b">Leave the list</button>
+</div>
+<script>
+{
+// Link in every waitlist email: leave.html#<leave_token>. A button, not automatic,
+// because mail scanners open links by themselves.
+const $=i=>document.getElementById(i),t=location.hash.slice(1),b=$('b');
+const say=(h,p)=>{$('h').textContent=h;$('p').textContent=p};
+if(!/^[0-9a-f-]{36}$/i.test(t)){b.hidden=true;say('This link isn\u2019t complete','Please open it again from the email, or write to 7sagesapp@gmail.com and we\u2019ll take you off the list.')}
+b.onclick=async()=>{b.disabled=true;
+  try{
+    const r=await fetch('https://atkbxjmtbhscxzummqmz.supabase.co/rest/v1/rpc/waitlist_leave',{method:'POST',headers:{apikey:'sb_publishable_hh4n98xzAD6VPtd8BqjrIQ_F75135ru','Content-Type':'application/json'},body:JSON.stringify({p_token:t})});
+    if(!r.ok)throw 0;b.hidden=true;say('You\u2019re off the list','Your email address has been deleted.');
+  }catch{b.disabled=false;say('That didn\u2019t work','Please try again in a minute, or write to 7sagesapp@gmail.com.')}};
+}
+</script></body></html>
