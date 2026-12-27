@@ -41,7 +41,7 @@ We use these service providers to run the app. They may use your data only to pr
 | Anthropic (Claude) | Your message, recent chat history and notes from your personal map | To write the sages' replies and build your map |
 | OpenRouter and the AI model makers it connects us to | The same as Anthropic, only for chats we send to other AI models | To write replies, for example on a free plan or after a plan limit |
 | OpenAI | Your voice recording | To turn speech into text |
-| ElevenLabs | The text of a sage's reply. In voice chat on a paid plan, also your voice while you speak | To read the reply aloud in the sage's voice, and to turn your speech into text so your words show on screen as you talk |
+| ElevenLabs | The text of a sage's reply. In voice chat, also your voice while you speak | To read the reply aloud in the sage's voice, and to turn your speech into text so your words show on screen as you talk |
 | RevenueCat | Your account ID and your App Store or Google Play purchase records | To check which plan you have |
 | Apple or Google | Your purchase, handled in your Apple or Google account | Subscription payments. We never see your card details |
 | Stripe | Your email, plan and payment details, only if you pay on our website | Web payments. We never see your card details |
@@ -50,7 +50,7 @@ We use these service providers to run the app. They may use your data only to pr
 
 Some phones can also turn your voice into text on the phone itself. When the app uses that, your voice stays on your device.
 
-Under their business terms, Anthropic, OpenAI and OpenRouter do not use data sent through their services to train their models. They may keep it for a short time for safety and abuse checks under their own policies. ElevenLabs gets the text of a sage's reply and, in voice chat on a paid plan, your voice while you speak. It may keep these under its own privacy policy, and may process them in the US, the EU or Singapore. We have turned off its option to use our data to improve its models.
+Under their business terms, Anthropic, OpenAI and OpenRouter do not use data sent through their services to train their models. They may keep it for a short time for safety and abuse checks under their own policies. ElevenLabs gets the text of a sage's reply and, in voice chat, your voice while you speak. It may keep these under its own privacy policy, and may process them in the US, the EU or Singapore. We have turned off its option to use our data to improve its models.
 
 We may also share data if the law requires it, or as part of a sale or merger of the business. In that case this policy keeps applying to your data.
 
