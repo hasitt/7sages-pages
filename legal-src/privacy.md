@@ -23,7 +23,7 @@
 
 Our website has no cookies and no tracking. We count how often the sign-up page is opened and which link people came from. If you answer the two optional questions after joining the waitlist, we only add to a total. Your answers are never stored with your email address.
 
-We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app: app activity stays in our own database and is not sent to any analytics or advertising company. We do not sell your data or use it for ads.
+We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app: app activity stays in our own database and is not sent to any analytics or advertising company. Only crash and error reports go to an outside service, Sentry, described below. We do not sell your data or use it for ads.
 
 ## Sensitive information
 
@@ -47,6 +47,7 @@ We use these service providers to run the app. They may use your data only to pr
 | Stripe | Your email, plan and payment details, only if you pay on our website | Web payments. We never see your card details |
 | Resend | Your email address | To send sign-up, password and waitlist emails |
 | GitHub | Your IP address and browser type when you open our web pages | Hosts our website |
+| Sentry | When the app crashes or hits an error: what went wrong and where in the app's code, your phone model and system version, the app version, and the app's last few steps before it. For a small sample of sessions, how long some screens and requests took. Never your messages, voice, name or email address | To find and fix crashes and slow spots. Stored in the EU (Germany) |
 
 Some phones can also turn your voice into text on the phone itself. When the app uses that, your voice stays on your device.
 
@@ -66,6 +67,7 @@ We may also share data if the law requires it, or as part of a sale or merger of
 
 - Account, chats and personal map: until you delete your account.
 - Waitlist email address: until you leave the list. Every waitlist email has a link to leave, or you can write to us. We then delete your address.
+- Crash and error reports: kept by Sentry for up to 90 days, then deleted.
 - Voice recordings: not kept. They are deleted once turned into text.
 - Purchase records: Apple, Google, RevenueCat and Stripe keep their own records as the law requires.
 
@@ -73,7 +75,7 @@ When you delete your account in the app, we delete your profile, chats, personal
 
 ## Where your data is stored
 
-Our database is hosted by Supabase in [[SUPABASE REGION]]. Our other providers are mainly in the United States, and ElevenLabs may also process reply text and voice in the EU or Singapore. When data leaves the EU or UK, we rely on the providers' Standard Contractual Clauses or the EU-US Data Privacy Framework.
+Our database is hosted by Supabase in [[SUPABASE REGION]]. Our other providers are mainly in the United States, ElevenLabs may also process reply text and voice in the EU or Singapore, and crash reports are stored by Sentry in the EU. When data leaves the EU or UK, we rely on the providers' Standard Contractual Clauses or the EU-US Data Privacy Framework.
 
 ## Security
 

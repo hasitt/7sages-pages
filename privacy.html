@@ -74,7 +74,7 @@
 </tbody>
 </table>
 <p>Our website has no cookies and no tracking. We count how often the sign-up page is opened and which link people came from. If you answer the two optional questions after joining the waitlist, we only add to a total. Your answers are never stored with your email address.</p>
-<p>We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app: app activity stays in our own database and is not sent to any analytics or advertising company. We do not sell your data or use it for ads.</p>
+<p>We do not collect your location, contacts or advertising IDs. We do not use tracking or advertising tools in the app: app activity stays in our own database and is not sent to any analytics or advertising company. Only crash and error reports go to an outside service, Sentry, described below. We do not sell your data or use it for ads.</p>
 <h2>Sensitive information</h2>
 <p>You may talk about your health, mental state, relationships, beliefs or sex life. This is sensitive data. We use it only to give you the service, and only with your explicit consent, which you give on the "Before you start" screen before your first chat. You can withdraw it at any time by deleting your account.</p>
 <p>The app checks messages for signs of a crisis, such as talk of self-harm. If it finds one, it shows you where to get help. This check runs on our own server and nobody reads your messages.</p>
@@ -139,6 +139,11 @@
 <td>Your IP address and browser type when you open our web pages</td>
 <td>Hosts our website</td>
 </tr>
+<tr>
+<td>Sentry</td>
+<td>When the app crashes or hits an error: what went wrong and where in the app's code, your phone model and system version, the app version, and the app's last few steps before it. For a small sample of sessions, how long some screens and requests took. Never your messages, voice, name or email address</td>
+<td>To find and fix crashes and slow spots. Stored in the EU (Germany)</td>
+</tr>
 </tbody>
 </table>
 <p>Some phones can also turn your voice into text on the phone itself. When the app uses that, your voice stays on your device.</p>
@@ -156,12 +161,13 @@
 <ul>
 <li>Account, chats and personal map: until you delete your account.</li>
 <li>Waitlist email address: until you leave the list. Every waitlist email has a link to leave, or you can write to us. We then delete your address.</li>
+<li>Crash and error reports: kept by Sentry for up to 90 days, then deleted.</li>
 <li>Voice recordings: not kept. They are deleted once turned into text.</li>
 <li>Purchase records: Apple, Google, RevenueCat and Stripe keep their own records as the law requires.</li>
 </ul>
 <p>When you delete your account in the app, we delete your profile, chats, personal map, usage counts, app activity and reports straight away. Copies in our backups disappear when those backups expire.</p>
 <h2>Where your data is stored</h2>
-<p>Our database is hosted by Supabase in India. Our other providers are mainly in the United States, and ElevenLabs may also process reply text and voice in the EU or Singapore. When data leaves the EU or UK, we rely on the providers' Standard Contractual Clauses or the EU-US Data Privacy Framework.</p>
+<p>Our database is hosted by Supabase in India. Our other providers are mainly in the United States, ElevenLabs may also process reply text and voice in the EU or Singapore, and crash reports are stored by Sentry in the EU. When data leaves the EU or UK, we rely on the providers' Standard Contractual Clauses or the EU-US Data Privacy Framework.</p>
 <h2>Security</h2>
 <p>All data travels over encrypted connections (HTTPS). Database rules let each account see only its own data. No system is perfectly secure, so please use a strong password that you don't use anywhere else.</p>
 <h2>Your rights</h2>
